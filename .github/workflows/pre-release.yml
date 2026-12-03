@@ -11,6 +11,8 @@ run-name: Create pre-release for `${{ github.ref_name }}`
 jobs:
   release-wasm:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:

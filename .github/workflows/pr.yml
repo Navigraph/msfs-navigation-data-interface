@@ -12,11 +12,17 @@ jobs:
   autolabel:
     uses: Navigraph/workflows/.github/workflows/autolabel.yml@main
     secrets: inherit
+    permissions:
+      contents: read
+      pull-requests: write
 
   filter:
     name: Register changed paths
     if: ${{ !github.event.pull_request.draft && !contains(github.event.pull_request.labels.*.name , 'release') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       js-interface: ${{ steps.changes.outputs.js-interface }}
       example: ${{ steps.changes.outputs.example }}
