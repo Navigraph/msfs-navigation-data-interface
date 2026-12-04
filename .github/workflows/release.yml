@@ -82,6 +82,4 @@ jobs:
           node-version: 24
 
       - name: Publish to NPM
-        env:
-          NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: cd src/ts && npm publish
